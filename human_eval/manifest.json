@@ -1,0 +1,455 @@
+{
+  "schema_version": 1,
+  "samples": [
+    {
+      "sample_id": "1c529c55579d",
+      "audio_path": "outputs/audio/chatterbox/ar/ar_latency_10w_trial1.wav",
+      "audio_sha256": "09cffa87f0f189026227787bbe4ed99c2021a650c7ab1cd80c1ec8384593c6f7",
+      "language": "ar",
+      "case_id": "ar_latency_10w",
+      "domain": "latency",
+      "model": "chatterbox",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "651d856e0b18",
+      "audio_path": "outputs/audio/chatterbox/ar/ar_finance_trial1.wav",
+      "audio_sha256": "8ab18b1b6c86a8158e9176fcc14cf8f49b9f2ea545d47e15be7ba6a33bc3b933",
+      "language": "ar",
+      "case_id": "ar_finance",
+      "domain": "finance",
+      "model": "chatterbox",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "919d489bf6f5",
+      "audio_path": "outputs/audio/chatterbox/ar/ar_healthcare_trial1.wav",
+      "audio_sha256": "f817827c7670007005b971a2a9b075c444031154e061637e00dc55ae909da8df",
+      "language": "ar",
+      "case_id": "ar_healthcare",
+      "domain": "healthcare",
+      "model": "chatterbox",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "23eeb9bba992",
+      "audio_path": "outputs/audio/chatterbox/ar/ar_travel_trial1.wav",
+      "audio_sha256": "4f70c0640309b5fc58daf713a3f24bd870df9488029f413f6cd74fac3cc144e2",
+      "language": "ar",
+      "case_id": "ar_travel",
+      "domain": "travel",
+      "model": "chatterbox",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "0be1b45d56a3",
+      "audio_path": "outputs/audio/chatterbox/ar/ar_technology_trial1.wav",
+      "audio_sha256": "237f62f7f62ad99dada6981b0d1138ac25dd05089f01d22906b58af3a6755d77",
+      "language": "ar",
+      "case_id": "ar_technology",
+      "domain": "technology",
+      "model": "chatterbox",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "09ac1c272fcc",
+      "audio_path": "outputs/audio/chatterbox/en/en_latency_10w_trial1.wav",
+      "audio_sha256": "f04512ce5dd419803c90552e7330a7f77b8584e5b9e5b83908c50b34f9d5eaac",
+      "language": "en",
+      "case_id": "en_latency_10w",
+      "domain": "latency",
+      "model": "chatterbox",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "79da59e57f46",
+      "audio_path": "outputs/audio/chatterbox/en/en_finance_trial1.wav",
+      "audio_sha256": "978d1ef18f162f37800be1a2ca19a991eddf51522037b049e7ca9fd3ea468588",
+      "language": "en",
+      "case_id": "en_finance",
+      "domain": "finance",
+      "model": "chatterbox",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "63d6406cf0d1",
+      "audio_path": "outputs/audio/chatterbox/en/en_healthcare_trial1.wav",
+      "audio_sha256": "d7cdd3cc0b640037ef5b8f110f160c7c9438bef5a2019ae3fe1a90640c34a27b",
+      "language": "en",
+      "case_id": "en_healthcare",
+      "domain": "healthcare",
+      "model": "chatterbox",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "51a80cfd72b0",
+      "audio_path": "outputs/audio/chatterbox/en/en_travel_trial1.wav",
+      "audio_sha256": "88ee116db3fde3c6cc9ac50b0d350d56ec71b2a246682850d1daa2b9dec3af82",
+      "language": "en",
+      "case_id": "en_travel",
+      "domain": "travel",
+      "model": "chatterbox",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "67199fa5e4d9",
+      "audio_path": "outputs/audio/chatterbox/en/en_technology_trial1.wav",
+      "audio_sha256": "bcbca071cf4b445e61a65bb779a4e0d8f299a9f6f995e87cc664b3b067d84505",
+      "language": "en",
+      "case_id": "en_technology",
+      "domain": "technology",
+      "model": "chatterbox",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "4aee153149f9",
+      "audio_path": "outputs/audio/kokoro/en/en_latency_10w_trial1.wav",
+      "audio_sha256": "d1b217feffd881dd2ae34a110315e61cf881ad5a367dc12cffe3808873e723d8",
+      "language": "en",
+      "case_id": "en_latency_10w",
+      "domain": "latency",
+      "model": "kokoro",
+      "reference_audio": null
+    },
+    {
+      "sample_id": "b3ad0a0ae530",
+      "audio_path": "outputs/audio/kokoro/en/en_finance_trial1.wav",
+      "audio_sha256": "867d1cbfd811a61873083a240ab435856cab63c47d032c0f7197f14a49d48a48",
+      "language": "en",
+      "case_id": "en_finance",
+      "domain": "finance",
+      "model": "kokoro",
+      "reference_audio": null
+    },
+    {
+      "sample_id": "6d141e21f572",
+      "audio_path": "outputs/audio/kokoro/en/en_healthcare_trial1.wav",
+      "audio_sha256": "a3aaabcf13fc06438df59d4045917f02fb6582f264e0e1144eb8e4a9d113e985",
+      "language": "en",
+      "case_id": "en_healthcare",
+      "domain": "healthcare",
+      "model": "kokoro",
+      "reference_audio": null
+    },
+    {
+      "sample_id": "3b3762d830bc",
+      "audio_path": "outputs/audio/kokoro/en/en_travel_trial1.wav",
+      "audio_sha256": "de2e26d67dd1650f9685acacb6b6222ba8e3e7594fcb8f5448b0252d27190070",
+      "language": "en",
+      "case_id": "en_travel",
+      "domain": "travel",
+      "model": "kokoro",
+      "reference_audio": null
+    },
+    {
+      "sample_id": "03253293fddf",
+      "audio_path": "outputs/audio/kokoro/en/en_technology_trial1.wav",
+      "audio_sha256": "b246f3fb1bed4789ce72980c1c4e1743985839eaa2c4c693d09e775052ecb098",
+      "language": "en",
+      "case_id": "en_technology",
+      "domain": "technology",
+      "model": "kokoro",
+      "reference_audio": null
+    },
+    {
+      "sample_id": "fa6a2f37a902",
+      "audio_path": "outputs/audio/kokoro/hi/hi_latency_10w_trial1.wav",
+      "audio_sha256": "620733cfce620a1837f739c3559aa6c086022ee28d3728efdbd03d6c7dd9be55",
+      "language": "hi",
+      "case_id": "hi_latency_10w",
+      "domain": "latency",
+      "model": "kokoro",
+      "reference_audio": null
+    },
+    {
+      "sample_id": "60120e4ac994",
+      "audio_path": "outputs/audio/kokoro/hi/hi_finance_trial1.wav",
+      "audio_sha256": "1bfce9596d90c1162715dbf6effe8ea5e68b229d5df685c7a775a4f079d087e2",
+      "language": "hi",
+      "case_id": "hi_finance",
+      "domain": "finance",
+      "model": "kokoro",
+      "reference_audio": null
+    },
+    {
+      "sample_id": "101f21712e84",
+      "audio_path": "outputs/audio/kokoro/hi/hi_healthcare_trial1.wav",
+      "audio_sha256": "e394c006e311db4729441cec6e86289e07e275502eef0614a47fdffeeddcd199",
+      "language": "hi",
+      "case_id": "hi_healthcare",
+      "domain": "healthcare",
+      "model": "kokoro",
+      "reference_audio": null
+    },
+    {
+      "sample_id": "c7e74d0ee0f9",
+      "audio_path": "outputs/audio/kokoro/hi/hi_travel_trial1.wav",
+      "audio_sha256": "d893543012d0bdc2ea5a103030e0e3ebb72291d71e7ecd8e4513648019edbe8b",
+      "language": "hi",
+      "case_id": "hi_travel",
+      "domain": "travel",
+      "model": "kokoro",
+      "reference_audio": null
+    },
+    {
+      "sample_id": "d0d31baac3d4",
+      "audio_path": "outputs/audio/kokoro/hi/hi_technology_trial1.wav",
+      "audio_sha256": "84a01569d9e405a6588ea4861246aad8a40af6a118697cff665c9d0e438ce872",
+      "language": "hi",
+      "case_id": "hi_technology",
+      "domain": "technology",
+      "model": "kokoro",
+      "reference_audio": null
+    },
+    {
+      "sample_id": "5b8b50dcc99c",
+      "audio_path": "outputs/audio/mms/ar/ar_latency_10w_trial1.wav",
+      "audio_sha256": "e6e44279f95cfc6863e0e32cce5e73ca767585719979dadd271f21ed7c68e22f",
+      "language": "ar",
+      "case_id": "ar_latency_10w",
+      "domain": "latency",
+      "model": "mms",
+      "reference_audio": null
+    },
+    {
+      "sample_id": "555fa222802c",
+      "audio_path": "outputs/audio/mms/ar/ar_finance_trial1.wav",
+      "audio_sha256": "ca045df4fd8faf7965e8540796619484c2712e182693c42d2b5ed790633a2135",
+      "language": "ar",
+      "case_id": "ar_finance",
+      "domain": "finance",
+      "model": "mms",
+      "reference_audio": null
+    },
+    {
+      "sample_id": "7804811158e6",
+      "audio_path": "outputs/audio/mms/ar/ar_healthcare_trial1.wav",
+      "audio_sha256": "323c75d77edbbe2fbbb84bea33d2a26fdcfee25a33c684d61c2db9d49e7a58d1",
+      "language": "ar",
+      "case_id": "ar_healthcare",
+      "domain": "healthcare",
+      "model": "mms",
+      "reference_audio": null
+    },
+    {
+      "sample_id": "f8c0a0f5f620",
+      "audio_path": "outputs/audio/mms/ar/ar_travel_trial1.wav",
+      "audio_sha256": "14d85f746a817da7686934bec8d9c5a550fc8dc3bf31653bf3ccb091b27669b7",
+      "language": "ar",
+      "case_id": "ar_travel",
+      "domain": "travel",
+      "model": "mms",
+      "reference_audio": null
+    },
+    {
+      "sample_id": "ee46d7398b27",
+      "audio_path": "outputs/audio/mms/ar/ar_technology_trial1.wav",
+      "audio_sha256": "3871604b37e1e29ab57d0ba5a692c33c9bfe7cdf113a66c6f5b60dae9135a28b",
+      "language": "ar",
+      "case_id": "ar_technology",
+      "domain": "technology",
+      "model": "mms",
+      "reference_audio": null
+    },
+    {
+      "sample_id": "1b261cc5221a",
+      "audio_path": "outputs/audio/mms/hi/hi_latency_10w_trial1.wav",
+      "audio_sha256": "9138d89202e5326dda1802870b8000bb64628928ccfc9cc1a806389b9d5a67a3",
+      "language": "hi",
+      "case_id": "hi_latency_10w",
+      "domain": "latency",
+      "model": "mms",
+      "reference_audio": null
+    },
+    {
+      "sample_id": "9809b25c93bd",
+      "audio_path": "outputs/audio/mms/hi/hi_finance_trial1.wav",
+      "audio_sha256": "3a770999386981dfd4e55bc58757561c93d4cf7159b23ca1ab8df07f315717c1",
+      "language": "hi",
+      "case_id": "hi_finance",
+      "domain": "finance",
+      "model": "mms",
+      "reference_audio": null
+    },
+    {
+      "sample_id": "0e3c7aae1f4f",
+      "audio_path": "outputs/audio/mms/hi/hi_healthcare_trial1.wav",
+      "audio_sha256": "3e5e4bc1090d7e6f285f244902dae9462c9b80bbbaac1bd3ac6b5577855010d8",
+      "language": "hi",
+      "case_id": "hi_healthcare",
+      "domain": "healthcare",
+      "model": "mms",
+      "reference_audio": null
+    },
+    {
+      "sample_id": "4b400141f9a0",
+      "audio_path": "outputs/audio/mms/hi/hi_travel_trial1.wav",
+      "audio_sha256": "d3affb57388d320e476345f5bec3eb4564573f11e680527cd7e502258588ad84",
+      "language": "hi",
+      "case_id": "hi_travel",
+      "domain": "travel",
+      "model": "mms",
+      "reference_audio": null
+    },
+    {
+      "sample_id": "4487e5a350e9",
+      "audio_path": "outputs/audio/mms/hi/hi_technology_trial1.wav",
+      "audio_sha256": "bebaf3bb012780bf2e8f79e533fc5a84b8ecaa367187910ca33a0ea646110bf8",
+      "language": "hi",
+      "case_id": "hi_technology",
+      "domain": "technology",
+      "model": "mms",
+      "reference_audio": null
+    },
+    {
+      "sample_id": "f6d9b362f266",
+      "audio_path": "outputs/audio/xtts/ar/ar_latency_10w_trial1.wav",
+      "audio_sha256": "bab25c141534e2811f1b2e5adb1b719d76701d7a853e955497822028f6538d4c",
+      "language": "ar",
+      "case_id": "ar_latency_10w",
+      "domain": "latency",
+      "model": "xtts",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "c3cef3701448",
+      "audio_path": "outputs/audio/xtts/ar/ar_finance_trial1.wav",
+      "audio_sha256": "17c925bfc268b14bae81c612eb184ac0125bd979d086178f4c52d378722035af",
+      "language": "ar",
+      "case_id": "ar_finance",
+      "domain": "finance",
+      "model": "xtts",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "0cab0560faee",
+      "audio_path": "outputs/audio/xtts/ar/ar_healthcare_trial1.wav",
+      "audio_sha256": "22a9e3c481e86e809036328c8898d239f6fddc4124d946dc22200fbf7c1cebdd",
+      "language": "ar",
+      "case_id": "ar_healthcare",
+      "domain": "healthcare",
+      "model": "xtts",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "9ff7abb5467b",
+      "audio_path": "outputs/audio/xtts/ar/ar_travel_trial1.wav",
+      "audio_sha256": "5a62361bcc7d482f9d16d9e15fcc2052db0921681437ccba86a82626478ddf1b",
+      "language": "ar",
+      "case_id": "ar_travel",
+      "domain": "travel",
+      "model": "xtts",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "bde9eae3266b",
+      "audio_path": "outputs/audio/xtts/ar/ar_technology_trial1.wav",
+      "audio_sha256": "2079506c06149e51ebfc9aeb66baaf9a60b75bc83be3da55f304fd1dc8d8085b",
+      "language": "ar",
+      "case_id": "ar_technology",
+      "domain": "technology",
+      "model": "xtts",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "194be627bd1b",
+      "audio_path": "outputs/audio/xtts/en/en_latency_10w_trial1.wav",
+      "audio_sha256": "16b0c76294392f9126014c422ce74b2f944f935d8621ff2d6453a69f2c109806",
+      "language": "en",
+      "case_id": "en_latency_10w",
+      "domain": "latency",
+      "model": "xtts",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "b08d2545fab0",
+      "audio_path": "outputs/audio/xtts/en/en_finance_trial1.wav",
+      "audio_sha256": "7399733d7df7c8242a720dbeb276942af55d8f940f03448fb8dd9db73392e775",
+      "language": "en",
+      "case_id": "en_finance",
+      "domain": "finance",
+      "model": "xtts",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "f14925244643",
+      "audio_path": "outputs/audio/xtts/en/en_healthcare_trial1.wav",
+      "audio_sha256": "58bef2071462666452e49d22d884e7652d217d2e123b6d7ed2d52736c0b1e0b3",
+      "language": "en",
+      "case_id": "en_healthcare",
+      "domain": "healthcare",
+      "model": "xtts",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "4066b8d21544",
+      "audio_path": "outputs/audio/xtts/en/en_travel_trial1.wav",
+      "audio_sha256": "d6e45723dab99a0baf8deaa942aaaca7f5ab6c5378d95f0e4337b08187e5ce4f",
+      "language": "en",
+      "case_id": "en_travel",
+      "domain": "travel",
+      "model": "xtts",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "52a32d6b195f",
+      "audio_path": "outputs/audio/xtts/en/en_technology_trial1.wav",
+      "audio_sha256": "1a85e59691b0b02915c438129cb79918ee54adc9c35ab0ce2e609a4921f28fff",
+      "language": "en",
+      "case_id": "en_technology",
+      "domain": "technology",
+      "model": "xtts",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "b26865e70a20",
+      "audio_path": "outputs/audio/xtts/hi/hi_latency_10w_trial1.wav",
+      "audio_sha256": "07e3a67066e757fa0eff588086498740ad9f1db5da0c4996c7e4414312b57ab1",
+      "language": "hi",
+      "case_id": "hi_latency_10w",
+      "domain": "latency",
+      "model": "xtts",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "84473e9ea7b9",
+      "audio_path": "outputs/audio/xtts/hi/hi_finance_trial1.wav",
+      "audio_sha256": "066145acbcc49459e0adad57e72dcac8c8b5cf8c7207675b17bbb889a2d242b1",
+      "language": "hi",
+      "case_id": "hi_finance",
+      "domain": "finance",
+      "model": "xtts",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "6c6eb5f4069b",
+      "audio_path": "outputs/audio/xtts/hi/hi_healthcare_trial1.wav",
+      "audio_sha256": "1e6ea78b90f49dc76bee1cce0d8c9495e2a5712a873ba2b4997d163c9e4680d2",
+      "language": "hi",
+      "case_id": "hi_healthcare",
+      "domain": "healthcare",
+      "model": "xtts",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "baf1c139eb42",
+      "audio_path": "outputs/audio/xtts/hi/hi_travel_trial1.wav",
+      "audio_sha256": "ee7d9eed6b3eeee95368909f0b5a0b2fe8a28b1030c15f93be588beacf0e9a27",
+      "language": "hi",
+      "case_id": "hi_travel",
+      "domain": "travel",
+      "model": "xtts",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    },
+    {
+      "sample_id": "a3a52b55fd56",
+      "audio_path": "outputs/audio/xtts/hi/hi_technology_trial1.wav",
+      "audio_sha256": "c8ca46684ce4390fce041493ded413a3cbf803048367561d8e4b5c6330b72407",
+      "language": "hi",
+      "case_id": "hi_technology",
+      "domain": "technology",
+      "model": "xtts",
+      "reference_audio": "assets/references/ljspeech_LJ001-0001.wav"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Chatterbox currently constrains Torch/Transformers differently from the base benchmark.
+# Keep it in the documented isolated environment rather than silently downgrading evaluators.
+chatterbox-tts @ git+https://github.com/resemble-ai/chatterbox.git@65b18437192794391a0308a8f705b1e33e633948
+setuptools==80.9.0

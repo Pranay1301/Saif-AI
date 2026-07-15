@@ -1,0 +1,13 @@
+.DS_Store
+.venv/
+.venv-chatterbox/
+.uv-cache/
+.cache/
+work/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+results/human/ratings.csv
+results/human/ratings.jsonl

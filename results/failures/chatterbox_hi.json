@@ -1,0 +1,24 @@
+{
+  "model": "chatterbox",
+  "language": "hi",
+  "status": "attempted_no_retained_measurement",
+  "hardware": "Apple M2, 8 GB unified memory",
+  "attempts": [
+    {
+      "device": "cpu",
+      "result": "generation_did_not_reach_end_of_sequence_before_process_termination",
+      "retained_audio": false,
+      "retained_timing_row": false
+    },
+    {
+      "device": "cpu",
+      "result": "not_retried_after_300_token_cap_because_resource_guard_blocked_heavy_model_load",
+      "free_disk_gib": 2.0,
+      "required_free_disk_gib": 12.0,
+      "retained_audio": false,
+      "retained_timing_row": false
+    }
+  ],
+  "interpretation": "No Hindi Chatterbox quality, latency, RTF, WER, or speaker score is reported. The failure is local-hardware evidence, not a claim that the upstream model lacks Hindi support.",
+  "next_step": "Repeat the pinned Hindi run on an adequately provisioned NVIDIA GPU host, retaining the same prompts, token cap, revisions, and evaluator."
+}

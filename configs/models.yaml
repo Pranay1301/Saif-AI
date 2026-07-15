@@ -1,0 +1,73 @@
+kokoro:
+  model_id: hexgrad/Kokoro-82M
+  revision: f3ff3571791e39611d31c381e3a41a3af07b4987
+  license: Apache-2.0
+  mode: streaming_chunks
+  languages:
+    en:
+      lang_code: a
+      voice: af_heart
+    hi:
+      lang_code: h
+      voice: hf_alpha
+
+mms:
+  license: CC-BY-NC-4.0
+  mode: batch
+  languages:
+    ar:
+      model_id: facebook/mms-tts-ara
+      revision: afba26a4b470f9ae64aeeea91b99f080dee410de
+    hi:
+      model_id: facebook/mms-tts-hin
+      revision: 1d83b223ec78e30b944f7d96bd117eb3d7023303
+
+xtts:
+  model_id: tts_models/multilingual/multi-dataset/xtts_v2
+  model_card: coqui/XTTS-v2
+  model_card_revision: 6c2b0d75eae4b7047358e3b6bd9325f857d43f77
+  license: Coqui-Public-Model-License
+  mode: batch
+  reference_audio: assets/references/ljspeech_LJ001-0001.wav
+  languages:
+    en: {}
+    ar: {}
+    hi: {}
+
+chatterbox:
+  model_id: ResembleAI/chatterbox
+  revision: 5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18
+  code_revision: 65b18437192794391a0308a8f705b1e33e633948
+  checkpoint: t3_mtl23ls_v3.safetensors
+  license: MIT
+  mode: batch
+  # English and Arabic completed. Hindi support remains configured for research,
+  # but the local benchmark attempt produced no retained clip and was stopped by
+  # the resource guard; see results/failures/chatterbox_hi.json.
+  benchmark_languages:
+    - en
+    - ar
+  max_new_tokens: 300
+  reference_audio: assets/references/ljspeech_LJ001-0001.wav
+  generation:
+    exaggeration: 0.5
+    cfg_weight: 0.5
+    temperature: 0.8
+    repetition_penalty: 1.2
+    min_p: 0.05
+    top_p: 1.0
+  languages:
+    en: {}
+    ar: {}
+    hi: {}
+
+asr:
+  model_id: mlx-community/whisper-large-v3-turbo-q4
+  revision: 660c343bbf4e52ac257f0b7d952e5388e6f93bef
+  license: MIT
+
+speaker_encoder:
+  package: resemblyzer
+  version: 0.1.4
+  license: Apache-2.0
+  caveat: The encoder is strongest in English; cross-language scores are indicative, not calibrated.

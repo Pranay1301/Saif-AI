@@ -1,0 +1,10 @@
+model,language,successful_trials,human_listener_count,human_mos_mean,human_mos_target_status,human_same_speaker_rate,speaker_cosine_mean,speaker_cosine_min,speaker_target_status,delivery_mode,first_audio_median_s,full_clip_median_s,full_clip_p95_s,rtf_median,rtf_p95,rtf_target_status,latency_case_first_audio_median_s,latency_case_full_clip_median_s,latency_target_status,latency_case_round_trip_wer,round_trip_corpus_wer,wer_target_status
+chatterbox,ar,15,0,,pending,,0.8999,0.8787,pass,batch,,58.3885,65.5797,7.3931,9.7959,fail,,40.9842,fail,0.1333,0.3615,fail
+chatterbox,en,15,0,,pending,,0.9316,0.9043,pass,batch,,43.0600,50.8510,7.5501,9.0854,fail,,26.2421,fail,0.0000,0.4589,fail
+kokoro,en,15,0,,pending,,,,not_applicable,streaming_chunks,0.9737,0.9737,1.3288,0.1727,0.2018,pass,0.6983,0.6983,fail,0.0000,0.4203,fail
+kokoro,hi,15,0,,pending,,,,not_applicable,streaming_chunks,1.1708,1.1708,1.4273,0.1687,0.1899,pass,0.8398,0.8398,fail,0.4667,0.3932,fail
+mms,ar,15,0,,pending,,,,not_applicable,batch,,1.3909,1.9034,0.1253,0.1546,pass,,0.8878,pass,0.2667,0.3192,fail
+mms,hi,15,0,,pending,,,,not_applicable,batch,,0.8378,1.0903,0.1257,0.1549,pass,,0.5711,pass,0.7000,0.6453,fail
+xtts,ar,15,0,,pending,,0.8276,0.8026,pass,batch,,20.6794,27.8077,2.2102,3.2513,fail,,10.0604,fail,0.0333,0.3756,fail
+xtts,en,15,0,,pending,,0.8574,0.8042,pass,batch,,13.9000,18.2380,1.9386,2.5076,fail,,13.9000,fail,0.6000,0.5797,fail
+xtts,hi,15,0,,pending,,0.8260,0.8007,pass,batch,,14.7386,19.0962,2.2214,3.3038,fail,,13.0045,fail,0.4000,0.5470,fail
