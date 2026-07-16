@@ -14,6 +14,8 @@ uv run python human_eval/serve.py
 Open `http://127.0.0.1:8765`. Use at least three listeners per language. A listener should
 rate only languages they understand and should use headphones in a quiet room.
 
+![Blinded MOS and same-speaker evaluation interface](images/human-eval-ui.jpg)
+
 The page:
 
 - hides model names;

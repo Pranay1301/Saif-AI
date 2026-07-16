@@ -1,0 +1,65 @@
+schema_version: 1
+policy_status: not_production_approved
+evidence_source: results/summary.csv
+
+acceptance_gates:
+  human_mos_mean:
+    operator: greater_than_or_equal
+    threshold: 4.0
+  speaker_cosine_min:
+    operator: greater_than_or_equal
+    threshold: 0.75
+  streaming_first_audio_s:
+    operator: less_than
+    threshold: 0.5
+  batch_full_clip_s:
+    operator: less_than
+    threshold: 2.0
+  rtf_median:
+    operator: less_than
+    threshold: 0.5
+  round_trip_corpus_wer:
+    operator: less_than
+    threshold: 0.10
+
+routes:
+  en:
+    selected_model: kokoro
+    evidence_pair: [kokoro, en]
+    mode: fixed_voice
+    permitted_scope: evaluation_candidate
+    production_status: blocked
+    blockers:
+      - human_mos_pending
+      - latency_target_failed
+      - wer_target_failed
+  ar:
+    selected_model: mms
+    evidence_pair: [mms, ar]
+    mode: fixed_voice
+    permitted_scope: non_commercial_evaluation_only
+    production_status: blocked
+    blockers:
+      - human_mos_pending
+      - non_commercial_model_license
+      - wer_target_failed
+    commercial_candidate:
+      model: chatterbox
+      evidence_pair: [chatterbox, ar]
+      production_status: blocked
+      blockers:
+        - gpu_benchmark_missing
+        - human_mos_pending
+        - latency_target_failed
+        - rtf_target_failed
+        - wer_target_failed
+  hi:
+    selected_model: kokoro
+    evidence_pair: [kokoro, hi]
+    mode: fixed_voice
+    permitted_scope: evaluation_candidate
+    production_status: blocked
+    blockers:
+      - human_mos_pending
+      - latency_target_failed
+      - wer_target_failed

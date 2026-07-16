@@ -52,6 +52,7 @@ def main() -> None:
         summary = list(csv.DictReader(handle))
     assert {(row["model"], row["language"]) for row in summary} == expected_pairs
     assert all(int(row["successful_trials"]) == TRIALS_PER_PAIR for row in summary)
+    summary_by_pair = {(row["model"], row["language"]): row for row in summary}
 
     computed_summary, _ = summarize(ROOT)
     saved_summary = json.loads(
@@ -81,10 +82,37 @@ def main() -> None:
         for item in records
     )
 
+    policy = load_config(ROOT / "configs" / "recommendations.yaml")
+    assert policy["policy_status"] == "not_production_approved"
+    assert set(policy["routes"]) == {"en", "ar", "hi"}
+    for language, route in policy["routes"].items():
+        pair = tuple(route["evidence_pair"])
+        assert pair in summary_by_pair
+        assert pair == (route["selected_model"], language)
+        assert route["production_status"] == "blocked"
+        commercial = route.get("commercial_candidate")
+        if commercial:
+            assert tuple(commercial["evidence_pair"]) in summary_by_pair
+            assert commercial["production_status"] == "blocked"
+
+    visual_paths = {
+        "benchmark-hero.svg",
+        "latency-comparison.svg",
+        "rtf-comparison.svg",
+        "speaker-similarity.svg",
+        "wer-comparison.svg",
+    }
+    for filename in visual_paths:
+        content = (ROOT / "docs" / "images" / filename).read_text(encoding="utf-8")
+        assert content.startswith("<svg")
+        assert "<title" in content and "<desc" in content
+    human_ui = ROOT / "docs" / "images" / "human-eval-ui.jpg"
+    assert human_ui.read_bytes().startswith(b"\xff\xd8\xff")
+
     print(
         f"Verified {len(records)} clips, {len(asr)} ASR rows, "
         f"{len(speaker)} speaker rows, {len(summary)} aggregate rows, "
-        f"and {len(manifest)} blinded listener samples."
+        f"{len(manifest)} blinded listener samples, and {len(visual_paths) + 1} visuals."
     )
 
 

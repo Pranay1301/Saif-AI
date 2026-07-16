@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="502" viewBox="0 0 980 502" role="img" aria-labelledby="title desc">
+  <title id="title">Ten-word latency versus target</title>
+  <desc id="desc">Each model-language pair plotted as a ratio to its applicable streaming or batch latency target.</desc>
+  <style>
+    .title { fill: #0f172a; font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .subtitle { fill: #475569; font: 400 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .label { fill: #1e293b; font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .value { fill: #334155; font: 500 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .tick { fill: #64748b; font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .grid { stroke: #cbd5e1; stroke-width: 1; }
+    .target { stroke: #dc2626; stroke-width: 2; stroke-dasharray: 6 5; }
+  </style>
+  <rect width="980" height="502" fill="#ffffff"/>
+  <text class="title" x="24" y="34">Ten-word latency vs target</text>
+  <text class="subtitle" x="24" y="57">Ratio to the applicable target; left of 1× passes. Labels show measured seconds.</text>
+  <rect x="330" y="68" width="11" height="11" rx="2" fill="#2563eb"/>
+  <text class="tick" x="347" y="78">English</text>
+  <rect x="425" y="68" width="11" height="11" rx="2" fill="#ea580c"/>
+  <text class="tick" x="442" y="78">Arabic</text>
+  <rect x="520" y="68" width="11" height="11" rx="2" fill="#16a34a"/>
+  <text class="tick" x="537" y="78">Hindi</text>
+  <line class="grid" x1="180.0" y1="106" x2="180.0" y2="440"/>
+  <text class="tick" x="180.0" y="460" text-anchor="middle">0.25×</text>
+  <line class="grid" x1="275.7" y1="106" x2="275.7" y2="440"/>
+  <text class="tick" x="275.7" y="460" text-anchor="middle">0.5×</text>
+  <line class="grid" x1="371.4" y1="106" x2="371.4" y2="440"/>
+  <text class="tick" x="371.4" y="460" text-anchor="middle">1×</text>
+  <line class="grid" x1="467.1" y1="106" x2="467.1" y2="440"/>
+  <text class="tick" x="467.1" y="460" text-anchor="middle">2×</text>
+  <line class="grid" x1="562.9" y1="106" x2="562.9" y2="440"/>
+  <text class="tick" x="562.9" y="460" text-anchor="middle">4×</text>
+  <line class="grid" x1="658.6" y1="106" x2="658.6" y2="440"/>
+  <text class="tick" x="658.6" y="460" text-anchor="middle">8×</text>
+  <line class="grid" x1="754.3" y1="106" x2="754.3" y2="440"/>
+  <text class="tick" x="754.3" y="460" text-anchor="middle">16×</text>
+  <line class="grid" x1="850.0" y1="106" x2="850.0" y2="440"/>
+  <text class="tick" x="850.0" y="460" text-anchor="middle">32×</text>
+  <line class="target" x1="371.4" y1="100" x2="371.4" y2="440"/>
+  <text class="tick" x="376.4" y="95">target</text>
+  <text class="label" x="168" y="130" text-anchor="end">Chatterbox V3 / AR</text>
+  <line x1="180" y1="126" x2="788.5" y2="126" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="788.5" cy="126" r="7" fill="#ea580c" stroke="#ffffff" stroke-width="2"/>
+  <text class="value" x="800.5" y="130">40.984s</text>
+  <text class="label" x="168" y="166" text-anchor="end">Chatterbox V3 / EN</text>
+  <line x1="180" y1="162" x2="726.9" y2="162" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="726.9" cy="162" r="7" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+  <text class="value" x="738.9" y="166">26.242s</text>
+  <text class="label" x="168" y="202" text-anchor="end">Kokoro-82M / EN</text>
+  <line x1="180" y1="198" x2="417.6" y2="198" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="417.6" cy="198" r="7" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+  <text class="value" x="429.6" y="202">0.698s</text>
+  <text class="label" x="168" y="238" text-anchor="end">Kokoro-82M / HI</text>
+  <line x1="180" y1="234" x2="443.0" y2="234" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="443.0" cy="234" r="7" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+  <text class="value" x="455.0" y="238">0.840s</text>
+  <text class="label" x="168" y="274" text-anchor="end">MMS-TTS / AR</text>
+  <line x1="180" y1="270" x2="259.3" y2="270" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="259.3" cy="270" r="7" fill="#ea580c" stroke="#ffffff" stroke-width="2"/>
+  <text class="value" x="271.3" y="274">0.888s</text>
+  <text class="label" x="168" y="310" text-anchor="end">MMS-TTS / HI</text>
+  <line x1="180" y1="306" x2="198.4" y2="306" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="198.4" cy="306" r="7" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+  <text class="value" x="210.4" y="310">0.571s</text>
+  <text class="label" x="168" y="346" text-anchor="end">XTTS-v2 / AR</text>
+  <line x1="180" y1="342" x2="594.5" y2="342" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="594.5" cy="342" r="7" fill="#ea580c" stroke="#ffffff" stroke-width="2"/>
+  <text class="value" x="606.5" y="346">10.060s</text>
+  <text class="label" x="168" y="382" text-anchor="end">XTTS-v2 / EN</text>
+  <line x1="180" y1="378" x2="639.1" y2="378" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="639.1" cy="378" r="7" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+  <text class="value" x="651.1" y="382">13.900s</text>
+  <text class="label" x="168" y="418" text-anchor="end">XTTS-v2 / HI</text>
+  <line x1="180" y1="414" x2="629.9" y2="414" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="629.9" cy="414" r="7" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+  <text class="value" x="641.9" y="418">13.005s</text>
+</svg>

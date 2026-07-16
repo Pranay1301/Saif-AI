@@ -1,38 +1,204 @@
-# Multilingual Open-Source Voice Benchmark
+<p align="center">
+  <img src="docs/images/benchmark-hero.svg" alt="Multilingual Voice AI Benchmark Platform: 135 clips across English, Arabic, and Hindi" width="100%">
+</p>
 
-This repository is the Code-track submission for the Infinia/Saif AI Engineer (Voice)
-case study. It contains runnable English, Modern Standard Arabic, and Hindi TTS pipelines;
-real generated clips; repeated latency/RTF benchmarks; round-trip ASR WER; cross-language
-speaker-embedding similarity for the cloning model; and a blinded human MOS/A-B workflow.
+# Multilingual Voice AI Benchmark Platform
 
-Start with [SUBMISSION.md](SUBMISSION.md) for the decision, measured results, limitations,
-and one-paragraph executive summary. Raw, append-only measurements live under
-[`results/`](results/), and every retained clip is mapped to a model revision and test case.
+<p align="center">
+  <a href="https://github.com/Pranay1301/Saif-AI/actions/workflows/ci.yml"><img src="https://github.com/Pranay1301/Saif-AI/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <img src="https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white" alt="Python 3.11">
+  <img src="https://img.shields.io/badge/audio-135%20verified%20clips-2563EB" alt="135 verified audio clips">
+  <img src="https://img.shields.io/badge/languages-English%20%7C%20Arabic%20%7C%20Hindi-16A34A" alt="English, Arabic, and Hindi">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/code%20license-MIT-0F172A" alt="MIT code license"></a>
+</p>
 
-## Benchmark matrix
+An evidence-backed, local evaluation framework for open-source text-to-speech systems in
+English, Modern Standard Arabic, and Hindi. It benchmarks real generated audio against
+latency, real-time factor (RTF), round-trip ASR word error rate (WER), speaker similarity,
+and a blinded human MOS/A-B protocol.
 
-| Language | Models actually run | Cloning |
-|---|---|---|
-| English | Chatterbox Multilingual V3, Kokoro-82M, XTTS-v2 | Chatterbox, XTTS-v2 |
-| Arabic | Chatterbox Multilingual V3, MMS-TTS Arabic, XTTS-v2 | Chatterbox, XTTS-v2 |
-| Hindi | Kokoro-82M, MMS-TTS Hindi, XTTS-v2 | XTTS-v2 |
+This is the Code-track submission for the Infinia/Saif AI Engineer (Voice) case study.
+Start with [`SUBMISSION.md`](SUBMISSION.md) for the executive recommendation and complete
+measured results.
 
-Chatterbox V3 declares Hindi support, but the local Hindi attempt produced no retained
-clip before termination and the safe retry was blocked by the resource guard. It is
-recorded as an attempted candidate—not a completed benchmark—in
-[`results/failures/chatterbox_hi.json`](results/failures/chatterbox_hi.json).
+## At a glance
 
-The suite covers five domains per language: latency, finance, healthcare, travel, and
-technology. Hard cases include names, drug terminology, spoken account/flight/ticket
-codes, and times. Numbers and codes are written as intended to be spoken so WER measures
-acoustic intelligibility rather than an arbitrary text-normalization convention.
+| Evidence | Retained result |
+|---|---:|
+| Open-source TTS systems integrated | 4 |
+| Completed model/language pairs | 9 |
+| Domains per language | 5 |
+| Generated PCM-16 WAV clips | 135 |
+| Local Whisper ASR evaluations | 135 |
+| Speaker-similarity evaluations | 75 |
+| Blinded trial-1 listener samples | 45 |
 
-## Reproduce on Apple silicon
+Every count is checked by `scripts/verify_submission.py`. Raw measurements, transcripts,
+model revisions, licenses, audio checksums, and aggregate tables are committed with the
+code. MOS remains `pending` until real listeners complete the included study; it is not
+replaced by an automated proxy.
 
-Prerequisites: macOS on Apple silicon, Python 3.11, `uv`, `ffmpeg`, and at least 12 GiB
-free before starting Chatterbox or XTTS. The recorded run used an 8-GB Apple M2. MLX is
-used only for the ASR evaluator. The benchmark refuses a heavyweight model below that
-disk threshold because swap growth can crash an 8-GB Mac.
+## Quick decision
+
+| Language | Best tested CPU route | Evidence for the call | Important qualification |
+|---|---|---|---|
+| English | **Kokoro-82M (`af_heart`)** | RTF 0.1727; exact simple-case ASR; Apache-2.0 | 0.6983 s first chunk and 0.4203 hard-corpus WER miss targets |
+| Arabic (MSA) | **MMS-TTS Arabic** for non-commercial evaluation | RTF 0.1253; 0.8878 s batch latency; lowest tested Arabic WER at 0.3192 | CC-BY-NC-4.0 blocks a commercial default; Chatterbox needs GPU/MOS/WER validation |
+| Hindi | **Kokoro-82M (`hf_alpha`)** | RTF 0.1687; lowest tested Hindi WER at 0.3932; Apache-2.0 | 0.8398 s first chunk, fixed voice, and WER miss targets |
+
+These are **best-tested routes on the named Apple M2 CPU**, not claims of global or
+production superiority. No completed pair met every acceptance bar. See the
+[`full decision report`](SUBMISSION.md#measured-results) and
+[`machine-readable recommendation policy`](configs/recommendations.yaml).
+
+## Implemented architecture
+
+The benchmark requires an explicit model and language. It does not pretend that language
+detection or a production serving layer was measured.
+
+```mermaid
+flowchart LR
+    A["Text + explicit language"] --> B["Benchmark CLI"]
+    B --> C{"Lazy adapter registry"}
+    C --> K["Kokoro"]
+    C --> M["MMS-TTS"]
+    C --> X["XTTS-v2"]
+    C --> H["Chatterbox V3"]
+
+    K --> W["PCM-16 WAV + timing + provenance"]
+    M --> W
+    X --> W
+    H --> W
+
+    W --> R["Raw JSONL + SHA-256"]
+    W --> ASR["MLX Whisper WER"]
+    W --> SPK["Resemblyzer cosine"]
+    W --> MOS["Blinded human MOS / A-B"]
+
+    R --> S["Aggregate results"]
+    ASR --> S
+    SPK --> S
+    MOS --> S
+    S --> V["CSV / JSON / generated charts"]
+```
+
+The adapter boundary keeps heavyweight imports lazy, preserves real delivery semantics
+(chunked versus batch), and records immutable model/checkpoint provenance with every clip.
+
+## Listen to real samples
+
+The links below open committed WAV files generated by the selected CPU routes. The second
+sample in each language is intentionally harder than the latency sentence.
+
+| Language | Simple latency case | Hard-domain case | Model |
+|---|---|---|---|
+| English | [▶ Listen to English](outputs/audio/kokoro/en/en_latency_10w_trial1.wav) | [▶ Finance with amount and account digits](outputs/audio/kokoro/en/en_finance_trial1.wav) | Kokoro-82M |
+| Arabic | [▶ استمع إلى العربية](outputs/audio/mms/ar/ar_latency_10w_trial1.wav) | [▶ Healthcare with name and dosage](outputs/audio/mms/ar/ar_healthcare_trial1.wav) | MMS-TTS Arabic |
+| Hindi | [▶ हिंदी सुनें](outputs/audio/kokoro/hi/hi_latency_10w_trial1.wav) | [▶ Technology with brand and code](outputs/audio/kokoro/hi/hi_technology_trial1.wav) | Kokoro-82M |
+
+For cloning comparisons, use the same public-domain
+[`LJSpeech reference`](assets/references/ljspeech_LJ001-0001.wav) against
+[`Chatterbox English`](outputs/audio/chatterbox/en/en_latency_10w_trial1.wav),
+[`Chatterbox Arabic`](outputs/audio/chatterbox/ar/ar_latency_10w_trial1.wav), or
+[`XTTS Hindi`](outputs/audio/xtts/hi/hi_latency_10w_trial1.wav).
+
+All 135 clips are under [`outputs/audio/`](outputs/audio/). The authoritative mapping from
+clip to prompt, domain, model revision, license, and checksum is
+[`results/clip_manifest.csv`](results/clip_manifest.csv).
+
+## Benchmark dashboard
+
+The charts are generated directly from `results/summary.csv`; rerun
+`python3 scripts/generate_visuals.py` after changing results.
+
+### Round-trip intelligibility
+
+![Round-trip corpus WER comparison](docs/images/wer-comparison.svg)
+
+### Ten-word latency
+
+Latency uses the assignment's applicable target: 0.5 s to first chunk for chunked output,
+or 2.0 s for a batch clip. The chart plots measured latency divided by that target so the
+red `1×` line is comparable across delivery modes.
+
+![Latency relative to target](docs/images/latency-comparison.svg)
+
+### Real-time factor
+
+![Real-time factor comparison](docs/images/rtf-comparison.svg)
+
+### Voice-cloning similarity
+
+![Minimum speaker cosine similarity](docs/images/speaker-similarity.svg)
+
+The speaker chart uses minimum retained cosine rather than the more flattering mean.
+Resemblyzer is English-centric, so Arabic/Hindi values are screening evidence and still
+require human A/B confirmation.
+
+## What the benchmark found
+
+- **CPU speed and cloning quality pull in opposite directions.** Kokoro/MMS are faster
+  than real time; Chatterbox/XTTS pass the 0.75 speaker screen but are not interactive on
+  this CPU.
+- **A clean ten-word demo is not enough.** Names, dosage, amounts, flight/ticket codes,
+  times, and borrowed technical terms push every completed hard-corpus WER above 0.10.
+- **License is a deployment gate.** The fast Arabic winner uses CC-BY-NC-4.0 and XTTS
+  uses CPML, so neither is a default for revenue-generating production use.
+- **Missing evidence stays missing.** Chatterbox Hindi produced no valid retained clip;
+  the attempt is preserved in [`results/failures/chatterbox_hi.json`](results/failures/chatterbox_hi.json)
+  instead of being silently dropped or assigned a fabricated score.
+- **Human quality is still a human question.** MOS and same-speaker judgments remain
+  pending until proficient listeners complete the blinded workflow.
+
+## Production and LLMOps design
+
+The repository includes a production-minded promotion design rather than invented GPU
+capacity or cost claims:
+
+- immutable model and evaluator revisions;
+- a machine-readable recommendation policy with explicit blocked gates;
+- offline benchmark and license gates before model promotion;
+- canary/A-B rollout and one-step policy rollback;
+- latency, RTF, WER-proxy, error, saturation, and language-mix monitoring;
+- drift detection for input domains, normalized text, ASR confidence, and listener data;
+- privacy-aware logging and consent controls for cloning references; and
+- a measurable GPU cost formula that stays blank until a real GPU/concurrency run exists.
+
+Read [`docs/PRODUCTION.md`](docs/PRODUCTION.md) for the serving boundary, model registry,
+promotion/rollback lifecycle, observability plan, drift triggers, and capacity worksheet.
+
+## Repository structure
+
+```text
+Saif-AI/
+├── configs/                 pinned models and recommendation policy
+├── data/                    multilingual five-domain test cases
+├── src/voicebench/
+│   ├── models/              lazy TTS adapters
+│   ├── benchmark.py         repeated warm timing and provenance
+│   ├── evaluate.py          ASR WER and speaker similarity
+│   └── summarize.py         aggregate tables and target status
+├── outputs/audio/           135 real generated WAV clips
+├── results/
+│   ├── raw/                 per-trial timing/provenance JSONL
+│   ├── evaluations/         ASR transcripts and speaker scores
+│   └── failures/            explicit unmeasured attempts
+├── human_eval/              blinded MOS and same-speaker UI
+├── docs/                    methodology, research, failures, production, visuals
+├── scripts/                 visual generation and submission verification
+└── tests/                   regression and integrity tests
+```
+
+The existing structure is kept intentionally: moving stable modules only for portfolio
+appearance would break links and reduce reproducibility. Visuals and production material
+are added under `docs/`, while the retained evidence remains in its original audit path.
+
+## Reproduce the benchmark
+
+Prerequisites: Apple silicon macOS, Python 3.11, `uv`, `ffmpeg`, and at least 12 GiB free
+before starting Chatterbox or XTTS. The recorded run used an 8-GB Apple M2. The benchmark
+refuses a heavyweight model below that disk threshold because swap growth can crash an
+8-GB Mac.
 
 ```bash
 uv sync --extra apple-asr --extra dev
@@ -40,9 +206,8 @@ export HF_HOME="$PWD/.cache/huggingface"
 export TTS_HOME="$PWD/.cache/tts"
 ```
 
-Chatterbox’s current pinned source constrains Torch/Transformers differently from the
-base evaluator environment. Install it separately so reproducing it does not silently
-downgrade the other pipelines:
+Chatterbox's pinned source constrains Torch/Transformers differently from the base
+evaluator. Keep it in a separate environment:
 
 ```bash
 uv venv .venv-chatterbox --python 3.11
@@ -52,14 +217,13 @@ export HOME="$PWD/.cache/chatterbox-home"
 export HF_HOME="$PWD/.cache/huggingface"
 ```
 
-XTTS-v2 is under the Coqui Public Model License. Review it before explicitly accepting
-its terms for the download/run:
+XTTS-v2 uses the Coqui Public Model License. Review it before accepting the download/run:
 
 ```bash
 export COQUI_TOS_AGREED=1
 ```
 
-Run the complete benchmark matrix with three measured trials after one warm-up:
+Run three retained trials per prompt after one discarded warm-up:
 
 ```bash
 uv run voice-benchmark --model kokoro --language en --trials 3 --warmups 1
@@ -74,70 +238,79 @@ uv run voice-benchmark --model xtts --language hi --trials 3 --warmups 1
 .venv-chatterbox/bin/voice-benchmark --model chatterbox --language ar --device cpu --trials 3 --warmups 1
 ```
 
-Hindi Chatterbox was attempted but has no retained measurement. Reproduce that candidate
+Chatterbox Hindi was attempted but has no retained measurement. Reproduce that candidate
 only on an adequately provisioned machine; do not use `--allow-low-disk` on this 8-GB Mac.
 
-Evaluate and aggregate:
+Evaluate, aggregate, and regenerate visuals:
 
 ```bash
 uv run voice-evaluate all
 uv run voice-summarize
+python3 scripts/generate_visuals.py
 ```
 
-Each model is loaded once per command. Warm-up output is discarded; measured trial audio
-is retained. `model_load_s` is recorded separately. `first_audio_s` is populated only when
-the adapter exposes chunks (Kokoro); batch systems report full-clip latency, never a fake
-streaming number.
+Each model is loaded once per command. Model load time is separated from inference.
+`first_audio_s` is populated only when an adapter exposes real chunks; batch systems
+report full-clip latency and never receive a fabricated streaming number.
 
 ## Human MOS and same-speaker A/B
 
-Automated metrics cannot replace listeners. Create the blinded manifest after generation,
-then ask at least three people who understand each language to rate with headphones:
+Automated metrics cannot replace listeners. Ask at least three people who understand each
+language to rate with headphones:
+
+![Blinded human MOS and same-speaker evaluation interface](docs/images/human-eval-ui.jpg)
 
 ```bash
 uv run python human_eval/prepare.py
 uv run python human_eval/serve.py
 ```
 
-Open `http://127.0.0.1:8765`. Ratings are written to
-`results/human/ratings.jsonl`; rerun `voice-summarize` afterward. Model names are hidden in
-the browser, samples are randomized, and Chatterbox/XTTS samples include the public-domain
-reference for a same-speaker A/B judgment. Do not submit a human MOS row until real
-listeners have completed it.
+Open `http://127.0.0.1:8765`. The browser hides model names, randomizes samples, and shows
+the public-domain reference for cloning comparisons. Ratings append to
+`results/human/ratings.jsonl`; rerun `voice-summarize` and the visual generator afterward.
+Do not submit a MOS value until real listeners complete the study.
 
-## Tests
+## Quality gates
+
+```bash
+make quality
+make verify
+```
+
+Equivalent commands:
 
 ```bash
 uv run pytest
 uv run ruff check src tests human_eval scripts
+python3 scripts/generate_visuals.py --check
 uv run python scripts/verify_submission.py
 ```
 
-## Repository map
+CI runs the lightweight quality and integrity checks without downloading TTS checkpoints.
+Heavy generation remains a deliberate, locally controlled operation.
 
-```text
-configs/models.yaml          pinned model IDs, revisions, voices, and licenses
-data/test_cases.jsonl        15 multilingual, multi-domain evaluation prompts
-src/voicebench/models/       isolated lazy-loading TTS adapters
-src/voicebench/benchmark.py  repeated warm timing and audio evidence
-src/voicebench/evaluate.py   MLX Whisper WER and Resemblyzer cosine similarity
-src/voicebench/summarize.py  aggregate and per-domain tables
-human_eval/                  blinded human MOS/A-B application
-outputs/audio/               actual generated WAV clips
-results/raw/                 per-trial timings and provenance
-results/evaluations/         ASR transcripts/WER and speaker similarity
-```
+## Evidence and documentation
+
+- [`SUBMISSION.md`](SUBMISSION.md): executive summary, decision, full results, limitations
+- [`results/summary.csv`](results/summary.csv): aggregate target table
+- [`results/by_domain.csv`](results/by_domain.csv): finance/healthcare/travel/technology splits
+- [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md): timing and metric definitions
+- [`docs/MODEL_RESEARCH.md`](docs/MODEL_RESEARCH.md): model research and licensing decisions
+- [`docs/FAILURES.md`](docs/FAILURES.md): concrete failures and improvement plan
+- [`docs/HUMAN_EVAL.md`](docs/HUMAN_EVAL.md): listener protocol
+- [`docs/PRODUCTION.md`](docs/PRODUCTION.md): serving and LLMOps design
 
 ## Licenses and disclosure
 
+- Project code: MIT.
 - Kokoro-82M weights: Apache-2.0.
-- Meta MMS-TTS checkpoints: CC-BY-NC-4.0; suitable for this non-commercial case study,
-  but not the production recommendation if commercial use is required.
+- Meta MMS-TTS checkpoints: CC-BY-NC-4.0; evaluation only, not a commercial default.
 - XTTS-v2 weights: Coqui Public Model License.
 - Chatterbox code and weights: MIT; generated audio includes its built-in PerTh watermark.
-- Whisper/MLX evaluator and Resemblyzer: open-source; they are evaluation tools, not core
-  speech generation.
-- LJSpeech cloning reference: public domain; provenance and checksum are documented in
+- Whisper/MLX evaluator and Resemblyzer: open-source evaluation tools.
+- LJSpeech cloning reference: public domain, with provenance and SHA-256 in
   [`assets/references/README.md`](assets/references/README.md).
-- No closed speech-generation API was used. AI assistance was used for engineering and
-  documentation; all reported inference results come from saved local runs.
+
+No closed speech-generation or evaluation API was used. AI assistance was used for
+engineering and documentation; every reported inference result comes from a saved local
+run and checksum-matched audio.

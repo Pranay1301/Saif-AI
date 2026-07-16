@@ -121,6 +121,11 @@ route fixed/cloned voice requirements explicitly, stream only from adapters with
 incremental output, and run ASR verification on names/codes before delivery. A commercial
 route must also reject non-commercial weights at configuration load time.
 
+The proposed serving boundary, versioned model-policy lifecycle, canary/rollback plan,
+observability, drift detection, privacy controls, and honest GPU cost worksheet are in
+[`docs/PRODUCTION.md`](docs/PRODUCTION.md). The current blocked promotion state is encoded
+in [`configs/recommendations.yaml`](configs/recommendations.yaml).
+
 ## Reproducibility and provenance
 
 Recorded hardware and runtime:

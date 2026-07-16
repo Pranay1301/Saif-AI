@@ -80,6 +80,9 @@ No synthetic or AI-generated “human” ratings are inserted.
 - `results/clip_manifest.csv`: one-to-one mapping of every retained WAV to provenance
 - `outputs/audio/`: the 135 real PCM-16 WAV files
 - `results/failures/`: machine-readable attempted runs with no valid retained measurement
+- `docs/images/*.svg`: charts regenerated directly from `results/summary.csv`
+- `docs/images/human-eval-ui.jpg`: screenshot of the real blinded listener workflow
+- `configs/recommendations.yaml`: evidence-linked route choices and blocked promotion gates
 
 All checkpoints are pinned by Hub revision or checkpoint digest. Raw files are evidence,
 not hand-edited tables; `voice-summarize` regenerates the aggregate CSV/JSON artifacts.

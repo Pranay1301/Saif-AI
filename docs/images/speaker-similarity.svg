@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="358" viewBox="0 0 980 358" role="img" aria-labelledby="title desc">
+  <title id="title">Minimum speaker cosine similarity</title>
+  <desc id="desc">Cloning candidates only. Higher is better; minimum retained score shown.</desc>
+  <style>
+    .title { fill: #0f172a; font: 700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .subtitle { fill: #475569; font: 400 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .label { fill: #1e293b; font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .value { fill: #334155; font: 500 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .tick { fill: #64748b; font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .grid { stroke: #cbd5e1; stroke-width: 1; }
+    .target { stroke: #dc2626; stroke-width: 2; stroke-dasharray: 6 5; }
+  </style>
+  <rect width="980" height="358" fill="#ffffff"/>
+  <text class="title" x="24" y="34">Minimum speaker cosine similarity</text>
+  <text class="subtitle" x="24" y="57">Cloning candidates only. Higher is better; minimum retained score shown.</text>
+  <rect x="330" y="68" width="11" height="11" rx="2" fill="#2563eb"/>
+  <text class="tick" x="347" y="78">English</text>
+  <rect x="425" y="68" width="11" height="11" rx="2" fill="#ea580c"/>
+  <text class="tick" x="442" y="78">Arabic</text>
+  <rect x="520" y="68" width="11" height="11" rx="2" fill="#16a34a"/>
+  <text class="tick" x="537" y="78">Hindi</text>
+  <line class="grid" x1="180.0" y1="106" x2="180.0" y2="296"/>
+  <text class="tick" x="180.0" y="316" text-anchor="middle">0.70</text>
+  <line class="grid" x1="320.0" y1="106" x2="320.0" y2="296"/>
+  <text class="tick" x="320.0" y="316" text-anchor="middle">0.76</text>
+  <line class="grid" x1="460.0" y1="106" x2="460.0" y2="296"/>
+  <text class="tick" x="460.0" y="316" text-anchor="middle">0.82</text>
+  <line class="grid" x1="600.0" y1="106" x2="600.0" y2="296"/>
+  <text class="tick" x="600.0" y="316" text-anchor="middle">0.88</text>
+  <line class="grid" x1="740.0" y1="106" x2="740.0" y2="296"/>
+  <text class="tick" x="740.0" y="316" text-anchor="middle">0.94</text>
+  <line class="grid" x1="880.0" y1="106" x2="880.0" y2="296"/>
+  <text class="tick" x="880.0" y="316" text-anchor="middle">1.00</text>
+  <line class="target" x1="296.7" y1="100" x2="296.7" y2="296"/>
+  <text class="tick" x="301.7" y="95">target 0.75</text>
+  <text class="label" x="168" y="130" text-anchor="end">Chatterbox V3 / AR</text>
+  <rect x="180.0" y="116" width="417.0" height="20" rx="4" fill="#ea580c"/>
+  <text class="value" x="605.0" y="130">0.88</text>
+  <text class="label" x="168" y="166" text-anchor="end">Chatterbox V3 / EN</text>
+  <rect x="180.0" y="152" width="476.7" height="20" rx="4" fill="#2563eb"/>
+  <text class="value" x="664.7" y="166">0.90</text>
+  <text class="label" x="168" y="202" text-anchor="end">XTTS-v2 / AR</text>
+  <rect x="180.0" y="188" width="239.4" height="20" rx="4" fill="#ea580c"/>
+  <text class="value" x="427.4" y="202">0.80</text>
+  <text class="label" x="168" y="238" text-anchor="end">XTTS-v2 / EN</text>
+  <rect x="180.0" y="224" width="243.1" height="20" rx="4" fill="#2563eb"/>
+  <text class="value" x="431.1" y="238">0.80</text>
+  <text class="label" x="168" y="274" text-anchor="end">XTTS-v2 / HI</text>
+  <rect x="180.0" y="260" width="235.0" height="20" rx="4" fill="#16a34a"/>
+  <text class="value" x="423.0" y="274">0.80</text>
+</svg>
